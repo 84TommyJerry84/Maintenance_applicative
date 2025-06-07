@@ -19,10 +19,13 @@ class JsonStorage(StorageBackend):
     def load_tasks(self) -> List[Task]:
         try:
             with open(self.filename, "r") as f:
-                data = json.load(f)
+                content = f.read().strip()
+                if not content:
+                    return []
+                data = json.loads(content)
                 return [Task(**task) for task in data]
         except FileNotFoundError:
-            return []
+                return []
 
     def save_tasks(self, tasks: List[Task]):
         with open(self.filename, "w") as f:
