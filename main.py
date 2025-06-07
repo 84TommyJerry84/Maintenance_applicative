@@ -31,8 +31,9 @@ def main():
         for task in service.list_tasks():
             print(f"{task.id}: {task.description}")
     elif args.command == "find":
-        for task in service.find_tasks(args.keyword):
-            print(f"{task.id}: {task.description}")
+        for line in map(lambda t: f"{t.id}: {t.description}", service.find_tasks(args.keyword)):
+            print(line)
+
 
 if __name__ == "__main__":
     main()
