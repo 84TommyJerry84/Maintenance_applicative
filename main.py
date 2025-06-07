@@ -21,11 +21,13 @@ class TaskManager:
     def save_tasks(self):
         """Save current tasks to the JSON file."""
         with open(TASK_FILE, "w") as f:
-            json.dump(self.tasks, f)
+            json.dump(self.tasks, f, indent=2)
 
     def add_task(self, description):
         """Add a new task with the given description."""
-        task = {"id": len(self.tasks) + 1, "description": description}
+        new_id = max([t["id"] for t in self.tasks], default=0) + 1
+        task = {"id": new_id, "description": description}
+
         self.tasks.append(task)
         self.save_tasks()
         return task
@@ -34,7 +36,7 @@ class TaskManager:
         """Remove the task with the specified ID."""
         for idx, task in enumerate(self.tasks):
             if task["id"] == task_id:
-                self.tasks.pop(task_id)
+                self.tasks.pop(idx)
                 self.save_tasks()
                 return True
         return False
@@ -56,7 +58,7 @@ def main():
     """Main entry point for the task CLI application."""
     manager = TaskManager()
     if len(sys.argv) < 2:
-        print("Usage: python sample_app.py [add|remove|list|find] [args]")
+        print("Usage: python main.py [add|remove|list|find] [args]")
         return
 
     action = sys.argv[1]
