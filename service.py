@@ -1,8 +1,9 @@
 from typing import List
 from models import Task
+from storage import StorageBackend
 
 class TaskService:
-    def __init__(self, storage):
+    def __init__(self, storage: StorageBackend):
         self.storage = storage
         self.tasks = self.storage.load_tasks()
 

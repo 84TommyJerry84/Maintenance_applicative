@@ -4,6 +4,7 @@ from service import TaskService
 
 def main():
     parser = argparse.ArgumentParser(description="Task manager")
+    service = TaskService(JsonStorage())
     subparsers = parser.add_subparsers(dest="command", required=True)
 
     add_parser = subparsers.add_parser("add")
@@ -28,8 +29,8 @@ def main():
         else:
             print(f"Task {args.id} not found.")
     elif args.command == "list":
-        for task in service.list_tasks():
-            print(f"{task.id}: {task.description}")
+        for line in map(lambda t: f"{t.id}: {t.description}", service.list_tasks()):
+            print(line)
     elif args.command == "find":
         for line in map(lambda t: f"{t.id}: {t.description}", service.find_tasks(args.keyword)):
             print(line)
